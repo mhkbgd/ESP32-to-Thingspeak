@@ -73,7 +73,7 @@ Core 0: "Hall sensor reader"            Core 1: "Hall sensor write"
    On ESP-IDF v3.3 use the legacy build instead: `make menuconfig` and `make flash monitor`.
 
 5. **Open your ThingSpeak channel.** New points should show up on the Field 1 chart every
-   few seconds. Press `Ctrl+]` to leave the monitor.
+   10 to 20 seconds. Press `Ctrl+]` to leave the monitor.
 
 ## Project structure
 
