@@ -46,6 +46,7 @@
 //*/http_request
 
 #include <string.h>
+#include "sdkconfig.h"
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
 #include "freertos/event_groups.h"
@@ -70,20 +71,11 @@ void read_hall_sensor();
 void sntp();
 static void initialize_sntp(void);
 static void obtain_time(void);
-/* The examples use simple WiFi configuration that you can set via
-   'make menuconfig'.
-
-   If you'd rather not, just change the below entries to strings with
-   the config you want - ie #define EXAMPLE_WIFI_SSID "mywifissid"
-*/
-//#define EXAMPLE_WIFI_SSID "1 Kiss = PWD"
-//#define EXAMPLE_WIFI_PASS "ak71208b"
-
-//#define EXAMPLE_WIFI_SSID "shobit"
-//#define EXAMPLE_WIFI_PASS "987654321"
-
-#define EXAMPLE_WIFI_SSID "Mahmud_WiFi"
-#define EXAMPLE_WIFI_PASS "123456789"
+/* WiFi and ThingSpeak settings come from menuconfig ("Example Configuration"):
+   run `idf.py menuconfig` (or `make menuconfig`) and fill them in there.
+   They are saved in sdkconfig, so don't commit your real values. */
+#define EXAMPLE_WIFI_SSID CONFIG_WIFI_SSID
+#define EXAMPLE_WIFI_PASS CONFIG_WIFI_PASSWORD
 
 /* FreeRTOS event group to signal when we are connected & ready to make a request */
 static EventGroupHandle_t wifi_event_group;
@@ -96,7 +88,7 @@ const int CONNECTED_BIT = BIT0;
 /* Constants that aren't configurable in menuconfig */
 #define WEB_SERVER "api.thingspeak.com"
 #define WEB_PORT 80
-#define WEB_URL "https://api.thingspeak.com/update.json?api_key=KI8N3OII8F3HLETI&field1="
+#define WEB_URL "https://api.thingspeak.com/update.json?api_key=" CONFIG_THINGSPEAK_WRITE_API_KEY "&field1="
 //#define WEB_URL "/get"
 
 static const char *TAG = "example";
