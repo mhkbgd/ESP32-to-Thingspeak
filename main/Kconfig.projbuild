@@ -11,4 +11,23 @@ menu "Example Configuration"
 
             GPIOs 35-39 are input-only so cannot be used as outputs.
 
+    config WIFI_SSID
+        string "WiFi SSID"
+        default "myssid"
+        help
+            Name (SSID) of the WiFi network the ESP32 connects to.
+
+    config WIFI_PASSWORD
+        string "WiFi password"
+        default "mypassword"
+        help
+            Password of that WiFi network.
+
+    config THINGSPEAK_WRITE_API_KEY
+        string "ThingSpeak Write API key"
+        default "YOUR_WRITE_API_KEY"
+        help
+            Write API key of your ThingSpeak channel (Channel > API Keys).
+            The hall sensor average is sent to field1.
+
 endmenu
